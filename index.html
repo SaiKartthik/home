@@ -49,7 +49,40 @@
             <div class="header-right">
                 <span class="online-indicator"></span>
                 <span class="workspace-label">MY WORKSPACE</span>
-                <div class="profile">S</div>
+                <div class="profile-control">
+                    <button class="profile" id="profileButton"
+                            type="button"
+                            aria-label="Open workspace settings"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-controls="profileMenu">S</button>
+
+                    <section class="profile-menu" id="profileMenu"
+                             aria-label="Workspace settings" hidden>
+                        <div class="profile-menu-heading">
+                            <span class="settings-kicker">APPEARANCE</span>
+                            <h2>Workspace settings</h2>
+                            <p>Fine-tune the glass effect.</p>
+                        </div>
+
+                        <div class="slider-heading">
+                            <label for="blurSlider">Card blur</label>
+                            <output id="blurValue" for="blurSlider">22px</output>
+                        </div>
+
+                        <input id="blurSlider" class="blur-slider"
+                               type="range" min="0" max="40" step="1" value="22"
+                               aria-describedby="blurHelp">
+
+                        <div class="slider-scale">
+                            <span>Clear</span>
+                            <span>Frosted</span>
+                        </div>
+                        <p class="slider-help" id="blurHelp">
+                            Changes the glass blur on all application cards.
+                        </p>
+                    </section>
+                </div>
             </div>
 
         </header>
