@@ -1069,3 +1069,136 @@ body {
         animation: none;
     }
 }
+
+
+/* ==========================================
+   V2 TILE OUTLINES — RELIABLE VISIBLE BORDER
+========================================== */
+
+/* Same exact card dimensions across all grid rows. */
+.dashboard {
+    grid-auto-rows: 240px;
+    align-items: stretch;
+}
+
+.app-card {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+/* Each card gets a solid, animated colour border.
+   This deliberately avoids mask-composite so the outline
+   renders consistently across Chromium, Safari and Firefox. */
+.card-outline {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    padding: 0;
+    border: 1.5px solid var(--tile-color, #64e8e5);
+    border-radius: inherit;
+    background: none;
+    opacity: .78;
+    box-shadow:
+        0 0 7px var(--tile-glow, rgba(100,232,229,.55)),
+        inset 0 0 8px var(--tile-color-soft, rgba(100,232,229,.12));
+    pointer-events: none;
+    transition: opacity .25s ease, box-shadow .25s ease;
+    animation: tileOutlinePulse 3.2s ease-in-out infinite;
+    -webkit-mask: none;
+    mask: none;
+}
+
+@keyframes tileOutlinePulse {
+    0%, 100% {
+        opacity: .48;
+        box-shadow:
+            0 0 3px var(--tile-glow),
+            inset 0 0 4px var(--tile-color-soft);
+    }
+    50% {
+        opacity: 1;
+        box-shadow:
+            0 0 12px var(--tile-glow),
+            0 0 22px var(--tile-color-soft),
+            inset 0 0 12px var(--tile-color-soft);
+    }
+}
+
+.dashboard > .app-card:nth-child(1) .card-outline {
+    animation-delay: 0s;
+}
+
+.dashboard > .app-card:nth-child(2) .card-outline {
+    animation-delay: -.65s;
+}
+
+.dashboard > .app-card:nth-child(3) .card-outline {
+    animation-delay: -1.3s;
+}
+
+.dashboard > .app-card:nth-child(4) .card-outline {
+    animation-delay: -1.95s;
+}
+
+.dashboard > .app-card:nth-child(5) .card-outline {
+    animation-delay: -2.6s;
+}
+
+.dashboard > .app-card:nth-child(6) .card-outline {
+    animation-delay: -1s;
+}
+
+/* Layering: pointer glow, coloured outline, card content, sheen. */
+.app-card::after {
+    z-index: 0;
+}
+
+.app-card > .card-outline {
+    z-index: 1;
+}
+
+.app-card > :not(.card-outline) {
+    position: relative;
+    z-index: 2;
+}
+
+.app-card::before {
+    z-index: 3;
+}
+
+.app-card:hover .card-outline,
+.app-card:focus-visible .card-outline {
+    opacity: 1;
+    box-shadow:
+        0 0 12px var(--tile-glow),
+        0 0 25px var(--tile-color-soft),
+        inset 0 0 14px var(--tile-color-soft);
+}
+
+/* Keep each row uniform at tablet and mobile breakpoints too. */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-auto-rows: 232px;
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard {
+        grid-auto-rows: 204px;
+    }
+
+    .app-card {
+        height: 100%;
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-outline {
+        animation: none;
+        opacity: .85;
+    }
+}
