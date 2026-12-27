@@ -946,10 +946,126 @@ body {
     background: rgba(65, 190, 200, .16);
 }
 
-.beta-label {
-    margin-bottom: 8px;
-    color: #8ee5e8;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
+
+
+/* ==================================
+   INDIVIDUAL ANIMATED TILE OUTLINES
+================================== */
+
+@property --outline-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.app-card {
+    --tile-color: #38d6ff;
+    --tile-color-soft: rgba(56, 214, 255, .12);
+    --tile-glow: rgba(56, 214, 255, .55);
+    border-color: transparent;
+}
+
+.dashboard > .app-card:nth-child(1) {
+    --tile-color: #35d9ff;
+    --tile-color-soft: rgba(53, 217, 255, .14);
+    --tile-glow: rgba(53, 217, 255, .58);
+}
+
+.dashboard > .app-card:nth-child(2) {
+    --tile-color: #b89aff;
+    --tile-color-soft: rgba(184, 154, 255, .15);
+    --tile-glow: rgba(184, 154, 255, .62);
+}
+
+.dashboard > .app-card:nth-child(3) {
+    --tile-color: #55efb0;
+    --tile-color-soft: rgba(85, 239, 176, .13);
+    --tile-glow: rgba(85, 239, 176, .58);
+}
+
+.dashboard > .app-card:nth-child(4) {
+    --tile-color: #ffad75;
+    --tile-color-soft: rgba(255, 173, 117, .14);
+    --tile-glow: rgba(255, 173, 117, .60);
+}
+
+.dashboard > .app-card:nth-child(5) {
+    --tile-color: #ff78bd;
+    --tile-color-soft: rgba(255, 120, 189, .14);
+    --tile-glow: rgba(255, 120, 189, .60);
+}
+
+.dashboard > .app-card:nth-child(6) {
+    --tile-color: #64e8e5;
+    --tile-color-soft: rgba(100, 232, 229, .15);
+    --tile-glow: rgba(100, 232, 229, .62);
+}
+
+.card-outline {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    padding: 1.4px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: .72;
+
+    background: conic-gradient(
+        from var(--outline-angle),
+        transparent 0deg,
+        var(--tile-color-soft) 35deg,
+        var(--tile-color) 75deg,
+        transparent 115deg,
+        transparent 190deg,
+        var(--tile-color) 255deg,
+        var(--tile-color-soft) 285deg,
+        transparent 325deg,
+        transparent 360deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+
+    animation: tileOutlineRotate 9s linear infinite;
+    transition: opacity .25s ease, filter .25s ease;
+}
+
+@keyframes tileOutlineRotate {
+    to {
+        --outline-angle: 360deg;
+    }
+}
+
+.app-card:hover .card-outline,
+.app-card:focus-visible .card-outline {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--tile-glow));
+}
+
+/* Keep the existing pointer-following spotlight and glass fill visible. */
+.app-card {
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.app-card:hover {
+    border-color: rgba(255,255,255,.18);
+}
+
+.nex-card,
+.nex-card:hover,
+.beta-card,
+.beta-card:hover {
+    border-color: rgba(255,255,255,.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-outline {
+        animation: none;
+    }
 }
