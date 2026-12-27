@@ -960,3 +960,118 @@ body {
         inset 0 1px 0 rgba(235, 232, 255, .12),
         0 4px 14px rgba(12, 12, 35, .12);
 }
+
+
+/* ==========================================
+   INDIVIDUAL TINTED GLASS APPLICATION CARDS
+   Rich layered colour inspired by the NEX tile.
+========================================== */
+
+.media-card {
+    background:
+        radial-gradient(ellipse at 85% 12%, rgba(83,166,255,.22), transparent 58%),
+        linear-gradient(140deg, rgba(43,105,169,.34), rgba(30,43,87,.38));
+    border-color: rgba(119,180,255,.32);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+                inset 0 -30px 65px rgba(38,95,171,.10),
+                0 12px 35px rgba(0,0,0,.18),
+                0 0 28px rgba(57,139,228,.07);
+}
+.media-card:hover {
+    background:
+        radial-gradient(ellipse at 85% 12%, rgba(83,166,255,.32), transparent 58%),
+        linear-gradient(140deg, rgba(54,129,204,.43), rgba(34,55,111,.48));
+    border-color: rgba(144,199,255,.58);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22),
+                0 20px 50px rgba(0,0,0,.30),
+                0 0 36px rgba(57,139,228,.20);
+}
+
+.notes-card {
+    background:
+        radial-gradient(ellipse at 12% 5%, rgba(184,137,255,.20), transparent 58%),
+        linear-gradient(140deg, rgba(100,76,160,.34), rgba(37,43,91,.42));
+    border-color: rgba(183,157,255,.30);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+                inset 0 -30px 65px rgba(111,75,174,.10),
+                0 12px 35px rgba(0,0,0,.18),
+                0 0 28px rgba(153,111,231,.07);
+}
+.notes-card:hover {
+    background:
+        radial-gradient(ellipse at 12% 5%, rgba(184,137,255,.30), transparent 58%),
+        linear-gradient(140deg, rgba(125,91,194,.43), rgba(47,53,111,.50));
+    border-color: rgba(204,183,255,.58);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22),
+                0 20px 50px rgba(0,0,0,.30),
+                0 0 36px rgba(153,111,231,.19);
+}
+
+.letter-card {
+    background:
+        radial-gradient(ellipse at 88% 10%, rgba(255,147,181,.19), transparent 58%),
+        linear-gradient(140deg, rgba(139,70,120,.32), rgba(48,39,87,.43));
+    border-color: rgba(239,155,198,.30);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+                inset 0 -30px 65px rgba(174,81,139,.09),
+                0 12px 35px rgba(0,0,0,.18),
+                0 0 28px rgba(221,111,166,.07);
+}
+.letter-card:hover {
+    background:
+        radial-gradient(ellipse at 88% 10%, rgba(255,147,181,.29), transparent 58%),
+        linear-gradient(140deg, rgba(164,82,139,.43), rgba(59,45,103,.50));
+    border-color: rgba(255,184,215,.58);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22),
+                0 20px 50px rgba(0,0,0,.30),
+                0 0 36px rgba(221,111,166,.18);
+}
+
+.status-card {
+    background:
+        radial-gradient(ellipse at 12% 92%, rgba(74,220,204,.18), transparent 58%),
+        linear-gradient(140deg, rgba(39,123,139,.32), rgba(31,47,91,.43));
+    border-color: rgba(111,220,218,.30);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+                inset 0 -30px 65px rgba(55,164,164,.09),
+                0 12px 35px rgba(0,0,0,.18),
+                0 0 28px rgba(66,198,190,.07);
+}
+.status-card:hover {
+    background:
+        radial-gradient(ellipse at 12% 92%, rgba(74,220,204,.28), transparent 58%),
+        linear-gradient(140deg, rgba(49,148,158,.43), rgba(35,57,108,.50));
+    border-color: rgba(139,241,232,.58);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22),
+                0 20px 50px rgba(0,0,0,.30),
+                0 0 36px rgba(66,198,190,.18);
+}
+
+/* Bring NEX Beta to the same layered-glass depth. */
+.beta-card {
+    background:
+        radial-gradient(ellipse at 85% 8%, rgba(100,232,229,.20), transparent 58%),
+        linear-gradient(140deg, rgba(39,123,153,.34), rgba(40,48,104,.42));
+    border-color: rgba(116,220,224,.34);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.17),
+                inset 0 -30px 65px rgba(64,158,177,.10),
+                0 12px 35px rgba(0,0,0,.18),
+                0 0 28px rgba(65,200,205,.08);
+}
+.beta-card:hover {
+    background:
+        radial-gradient(ellipse at 85% 8%, rgba(100,232,229,.30), transparent 58%),
+        linear-gradient(140deg, rgba(48,147,171,.45), rgba(49,57,121,.52));
+    border-color: rgba(145,235,235,.62);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.23),
+                0 20px 50px rgba(0,0,0,.30),
+                0 0 36px rgba(65,200,205,.20);
+}
+
+/* Keep all icon squares consistent with the muted-indigo reference. */
+.app-icon, .nex-icon, .beta-icon {
+    background: rgba(84,85,121,.78);
+    border: 1px solid rgba(165,158,193,.46);
+    box-shadow: inset 0 1px 0 rgba(235,232,255,.12),
+                0 4px 14px rgba(12,12,35,.12);
+}
