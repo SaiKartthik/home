@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20261228-05">
+    <link rel="stylesheet" href="style.css?v=20261228-06">
 </head>
 
 <body>
@@ -81,6 +81,86 @@
                         <p class="slider-help" id="blurHelp">
                             Changes the glass blur on all application cards.
                         </p>
+
+                        <div class="customizer-divider"></div>
+
+                        <section class="customizer-section" aria-labelledby="tileOrderTitle">
+                            <div class="customizer-section-heading">
+                                <span class="settings-kicker">LAYOUT</span>
+                                <h3 id="tileOrderTitle">Swap application tiles</h3>
+                            </div>
+
+                            <label class="customizer-label" for="swapTileA">First tile</label>
+                            <select class="customizer-select" id="swapTileA">
+                                <option value="media">Media</option>
+                                <option value="nex">NEX</option>
+                                <option value="notes">Notes</option>
+                                <option value="letter">Leave Letter</option>
+                                <option value="status">Status</option>
+                                <option value="beta">NEX Beta</option>
+                            </select>
+
+                            <label class="customizer-label" for="swapTileB">Swap with</label>
+                            <select class="customizer-select" id="swapTileB">
+                                <option value="media">Media</option>
+                                <option value="nex">NEX</option>
+                                <option value="notes">Notes</option>
+                                <option value="letter">Leave Letter</option>
+                                <option value="status">Status</option>
+                                <option value="beta" selected>NEX Beta</option>
+                            </select>
+
+                            <button class="customizer-button" id="swapTiles" type="button">
+                                <span aria-hidden="true">⇄</span> Swap tiles
+                            </button>
+                        </section>
+
+                        <div class="customizer-divider"></div>
+
+                        <section class="customizer-section" aria-labelledby="tileStyleTitle">
+                            <div class="customizer-section-heading">
+                                <span class="settings-kicker">LIVE PREVIEW</span>
+                                <h3 id="tileStyleTitle">Tile appearance</h3>
+                            </div>
+
+                            <label class="customizer-label" for="styleTile">Choose a tile</label>
+                            <select class="customizer-select" id="styleTile">
+                                <option value="media">Media</option>
+                                <option value="nex">NEX</option>
+                                <option value="notes">Notes</option>
+                                <option value="letter">Leave Letter</option>
+                                <option value="status">Status</option>
+                                <option value="beta">NEX Beta</option>
+                            </select>
+
+                            <div class="colour-control-row">
+                                <label class="customizer-label" for="tileColour">Glass colour</label>
+                                <input id="tileColour" class="colour-picker"
+                                       type="color" value="#367fc2">
+                            </div>
+
+                            <div class="slider-heading customizer-opacity-heading">
+                                <label for="tileOpacity">Glass opacity</label>
+                                <output id="tileOpacityValue" for="tileOpacity">34% fill</output>
+                            </div>
+                            <input id="tileOpacity" class="blur-slider opacity-slider"
+                                   type="range" min="5" max="80" step="1" value="34">
+                            <div class="slider-scale">
+                                <span>More transparent</span>
+                                <span>More solid</span>
+                            </div>
+                            <p class="slider-help" id="tileTransparency">
+                                66% transparent · 34% colour fill
+                            </p>
+                        </section>
+
+                        <button class="customizer-reset" id="resetPreview" type="button">
+                            Reset preview changes
+                        </button>
+
+                        <p class="preview-note" id="previewStatus" role="status" aria-live="polite">
+                            Preview only · changes are saved in this browser, not to the site design.
+                        </p>
                     </section>
                 </div>
             </div>
@@ -114,7 +194,7 @@
             <section class="dashboard">
 
                 <a href="https://media.saibros.site"
-                   class="app-card media-card"
+                   class="app-card media-card" data-app-id="media"
                    aria-label="Open Media">
 
                     <div class="card-top">
@@ -142,7 +222,7 @@
 
 
                 <a href="https://nex.saibros.site"
-                   class="app-card nex-card"
+                   class="app-card nex-card" data-app-id="nex"
                    aria-label="Open NEX">
 
                     <div class="card-top">
@@ -170,7 +250,7 @@
 
 
                 <a href="https://notes.saibros.site"
-                   class="app-card notes-card"
+                   class="app-card notes-card" data-app-id="notes"
                    aria-label="Open Notes">
 
                     <div class="card-top">
@@ -197,7 +277,7 @@
 
 
                 <a href="https://letter.saibros.site"
-                   class="app-card letter-card"
+                   class="app-card letter-card" data-app-id="letter"
                    aria-label="Open Leave Letter">
 
                     <div class="card-top">
@@ -224,7 +304,7 @@
 
 
                 <a href="https://status.saibros.site"
-                   class="app-card status-card"
+                   class="app-card status-card" data-app-id="status"
                    aria-label="Open Status">
 
                     <div class="card-top">
@@ -251,7 +331,7 @@
 
 
                 <a href="https://beta-nex.saibros.site"
-                   class="app-card beta-card"
+                   class="app-card beta-card" data-app-id="beta"
                    aria-label="Open NEX Beta">
 
                     <div class="card-top">
