@@ -861,7 +861,7 @@ body {
 ================================== */
 
 :root {
-    --card-blur: 22px;
+    --card-blur: 26px;
 }
 
 .app-card {
