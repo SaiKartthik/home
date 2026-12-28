@@ -4,7 +4,7 @@
 
 // Set to false to hide tile layout/colour customization from the settings menu.
 // Card blur remains active and available independently.
-const ENABLE_TILE_CUSTOMIZER = true;
+const ENABLE_TILE_CUSTOMIZER = false;
 const tileCustomizerPanel = document.getElementById("tileCustomizer");
 if (tileCustomizerPanel) tileCustomizerPanel.hidden = !ENABLE_TILE_CUSTOMIZER;
 
