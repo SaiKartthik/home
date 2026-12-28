@@ -2,6 +2,12 @@
 // S A I B R O S  W O R K S P A C E
 // ==================================
 
+// Set to false to hide tile layout/colour customization from the settings menu.
+// Card blur remains active and available independently.
+const ENABLE_TILE_CUSTOMIZER = true;
+const tileCustomizerPanel = document.getElementById("tileCustomizer");
+if (tileCustomizerPanel) tileCustomizerPanel.hidden = !ENABLE_TILE_CUSTOMIZER;
+
 const yearElement = document.getElementById("year");
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
@@ -102,10 +108,10 @@ function removeStorage(key) {
 const blurSlider = document.getElementById("blurSlider");
 const blurValue = document.getElementById("blurValue");
 const rootElement = document.documentElement;
-const DEFAULT_BLUR = 22;
+const DEFAULT_BLUR = 26;
 
 function applyCardBlur(value, save = true) {
-    const blur = Math.min(40, Math.max(0, Number(value)));
+    const blur = Math.min(40, Math.max(1, Number(value)));
     if (!Number.isFinite(blur)) return;
 
     rootElement.style.setProperty("--card-blur", blur + "px");
@@ -131,7 +137,7 @@ try {
     const storedBlur = localStorage.getItem(BLUR_STORAGE_KEY);
     if (storedBlur !== null && storedBlur.trim() !== "") {
         const parsed = Number(storedBlur);
-        if (Number.isFinite(parsed)) savedBlur = Math.min(40, Math.max(0, parsed));
+        if (Number.isFinite(parsed)) savedBlur = Math.min(40, Math.max(1, parsed));
     }
 } catch (error) {
     // Use default.
@@ -148,7 +154,7 @@ blurSlider?.addEventListener("input", (event) => {
 // ==================================
 
 const dashboard = document.querySelector(".dashboard");
-const ORDER = ["media", "nex", "notes", "letter", "status", "beta"];
+const ORDER = ["media", "nex", "notes", "status", "letter", "beta"];
 const TILE_NAMES = {
     media: "Media",
     nex: "NEX",
@@ -242,18 +248,28 @@ const tileOpacityValue = document.getElementById("tileOpacityValue");
 const tileTransparency = document.getElementById("tileTransparency");
 
 const DEFAULT_TILE_STYLES = {
-    media:  { color: "#367fc2", opacity: 34 },
+    media:  { color: "#367fc2", opacity: 32 },
     nex:    { color: "#7355e6", opacity: 34 },
     notes:  { color: "#825eb5", opacity: 34 },
     letter: { color: "#a64f8c", opacity: 32 },
     status: { color: "#31939e", opacity: 32 },
-    beta:   { color: "#3093ab", opacity: 34 }
+    beta:   { color: "#2bff00", opacity: 23 }
 };
 
-let tileStyles = readStorage(STYLE_STORAGE_KEY, {});
-if (!tileStyles || typeof tileStyles !== "object" || Array.isArray(tileStyles)) {
-    tileStyles = {};
-}
+// These are the permanent site defaults selected for the dashboard.
+// Other saved local previews can still override them in that browser.
+const PERMANENT_TILE_PREVIEWS = {
+    media: { color: "#367fc2", opacity: 32 },
+    beta:  { color: "#2bff00", opacity: 23 }
+};
+
+const storedTileStyles = readStorage(STYLE_STORAGE_KEY, {});
+const validStoredTileStyles = storedTileStyles &&
+    typeof storedTileStyles === "object" &&
+    !Array.isArray(storedTileStyles)
+    ? storedTileStyles
+    : {};
+let tileStyles = { ...PERMANENT_TILE_PREVIEWS, ...validStoredTileStyles };
 
 function normalizeTileStyle(id, value) {
     const fallback = DEFAULT_TILE_STYLES[id];
@@ -378,7 +394,10 @@ resetPreviewButton?.addEventListener("click", () => {
 
     applyTileOrder(initialTileOrder);
     currentTileOrder = [...initialTileOrder];
-    tileStyles = {};
+    tileStyles = {
+        media: { ...PERMANENT_TILE_PREVIEWS.media },
+        beta: { ...PERMANENT_TILE_PREVIEWS.beta }
+    };
 
     getCardsInOrder().forEach((card) => {
         card.classList.remove("custom-preview");
@@ -392,6 +411,9 @@ resetPreviewButton?.addEventListener("click", () => {
             "--custom-glow"
         ].forEach((property) => card.style.removeProperty(property));
     });
+
+    Object.entries(tileStyles).forEach(([id, style]) => applyTilePreview(id, style));
+    writeStorage(STYLE_STORAGE_KEY, tileStyles);
 
     if (swapTileA) swapTileA.value = "media";
     if (swapTileB) swapTileB.value = "beta";
