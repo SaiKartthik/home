@@ -253,22 +253,29 @@ const DEFAULT_TILE_STYLES = {
     notes:  { color: "#825eb5", opacity: 34 },
     letter: { color: "#a64f8c", opacity: 32 },
     status: { color: "#31939e", opacity: 32 },
-    beta:   { color: "#2bff00", opacity: 23 }
+    beta:   { color: "#2bff00", opacity: 20 }
 };
 
 // These are the permanent site defaults selected for the dashboard.
 // Other saved local previews can still override them in that browser.
 const PERMANENT_TILE_PREVIEWS = {
     media: { color: "#367fc2", opacity: 32 },
-    beta:  { color: "#2bff00", opacity: 23 }
+    beta:  { color: "#2bff00", opacity: 20 }
 };
 
 const storedTileStyles = readStorage(STYLE_STORAGE_KEY, {});
 const validStoredTileStyles = storedTileStyles &&
     typeof storedTileStyles === "object" &&
     !Array.isArray(storedTileStyles)
-    ? storedTileStyles
+    ? { ...storedTileStyles }
     : {};
+
+// Promote the previously selected NEX Beta 23% preview to the confirmed 20% setting.
+if (validStoredTileStyles.beta?.color?.toLowerCase() === "#2bff00" &&
+    Number(validStoredTileStyles.beta.opacity) === 23) {
+    validStoredTileStyles.beta = { ...PERMANENT_TILE_PREVIEWS.beta };
+}
+
 let tileStyles = { ...PERMANENT_TILE_PREVIEWS, ...validStoredTileStyles };
 
 function normalizeTileStyle(id, value) {
