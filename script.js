@@ -153,7 +153,7 @@ const TILE_NAMES = {
     media: "Media",
     nex: "NEX",
     notes: "Notes",
-    letter: "Leave Letter",
+    letter: "Letter",
     status: "Status",
     beta: "NEX Beta"
 };
